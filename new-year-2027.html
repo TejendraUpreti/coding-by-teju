@@ -55,6 +55,7 @@ input:focus{border-color:#ffd700}
     <div id="shareLink"></div>
     <button class="btn" id="copyBtn" style="display:none">📋 Copy Link</button>
   </div>
+  <p class="msg" style="color:#ffd700;font-weight:700">🌙 Tonight at 12, a special celebration is waiting for you on this website — open it and see! 🎆</p>
   <p class="footer">Made with ❤️ by <a href="https://www.instagram.com/coding_by_teju/" target="_blank" rel="noopener">Coding by Teju</a> · <a href="https://tejendraupreti.github.io/coding-by-teju/">Learn Coding Free</a></p>
 </div>
 <script>
@@ -65,16 +66,33 @@ const isJan2027=now.getFullYear()===2027&&now.getMonth()===0;
 const afterNewYear=now>=new Date(2027,0,1);
 const nameLine=document.getElementById('nameLine');
 const wish=document.getElementById('wish');
+const wishes=[
+  n=>'Dear '+n+', may 2027 fill your life with happiness, success and beautiful moments. Wishing you a year as wonderful as you are. Happy New Year! 🎉',
+  n=>'Dear '+n+', 2027 is knocking at your door with new dreams and new victories. May every day bring a reason to smile. Happy New Year! ✨',
+  n=>n+', this celebration is made only for you! May the new year give you good health, peace of mind and everything your heart wishes for. 🎆',
+  n=>'Hey '+n+', a brand new chapter begins! May 2027 write the best story of your life — full of love, laughter and success. Happy New Year! 💖',
+  n=>n+', may your 2027 sparkle brighter than fireworks! Wishing you big dreams, bigger achievements and endless happiness. 🎇',
+  n=>'For you, '+n+': may the new year bring new opportunities, true friends and moments you will remember forever. Happy New Year 2027! 🌟',
+  n=>n+', leave every worry in the old year. 2027 is yours — walk in with confidence and shine like a star. Happy New Year! ⭐',
+  n=>'Special wishes for '+n+'! May your home be full of laughter, your heart full of peace and your year full of success. 🎊',
+  n=>n+', the countdown is for you! May 2027 surprise you with good news, great health and dreams coming true. Happy New Year! 🎁',
+  n=>'Dear '+n+', may every month of 2027 bring a new blessing and every day a new reason to celebrate. Happy New Year! 🥳',
+  n=>n+', you deserve the best year ever! May 2027 give you strength for every challenge and joy in every moment. 💪✨',
+  n=>'To '+n+', with love: may the new year open doors you never imagined and fill your life with light. Happy New Year 2027! 🚪🌈'
+];
+function wishFor(n){
+  let hash=0;const key=n.toLowerCase();
+  for(let i=0;i<key.length;i++){hash=((hash<<5)-hash+key.charCodeAt(i))|0;}
+  return wishes[Math.abs(hash)%wishes.length](n);
+}
 if(name){
   nameLine.textContent='Dear '+name+' 💖';
-  wish.textContent=afterNewYear
-    ? 'This celebration is only for you, '+name+'! May the new year bring you happiness, good health and great success. May every day be a new victory. Happy New Year 2027! 🎉'
-    : name+', the new year is coming and this celebration is in your name! May 2027 be full of happiness and success for you. When the countdown ends, the sky will light up! 🎆';
+  wish.textContent=wishFor(name);
 }else{
   nameLine.textContent='A special gift for you 💖';
   wish.textContent=afterNewYear
     ? 'New year, new hope, new happiness! May 2027 bring you good health, joy and great success. Happy New Year from the heart! 🎉 Add a name below and share this happiness with your loved ones.'
-    : 'The new year is almost here! When the countdown ends, the sky will burst with colours. May 2027 be full of happiness for you! 🎆';
+    : 'The new year is almost here! May 2027 be full of happiness, success and beautiful moments for you. Happy New Year! 🎆';
 }
 // Countdown to 1 Jan 2027 (local time)
 const target=new Date(2027,0,1,0,0,0);
