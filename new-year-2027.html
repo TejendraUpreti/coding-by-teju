@@ -48,12 +48,12 @@ input:focus{border-color:#ffd700}
   </div>
   <button class="btn" id="boomBtn">🎇 Tap for Celebration!</button>
   <div class="card">
-    <h2>💌 Kisi apne ke naam ke saath bhejo</h2>
-    <p>Neeche unka naam likho, ek special link ban jayega. Jab wo link kholenge, unke naam ke saath celebration hoga!</p>
-    <input id="friendName" type="text" placeholder="Apne dost ka naam likho..." maxlength="40">
-    <button class="btn" id="makeLink">🔗 Mera Link Banao</button>
+    <h2>💌 Send it with a loved one's name</h2>
+    <p>Write their name below and a special link will be created. When they open it, the celebration will show their name!</p>
+    <input id="friendName" type="text" placeholder="Write your friend's name..." maxlength="40">
+    <button class="btn" id="makeLink">🔗 Create My Link</button>
     <div id="shareLink"></div>
-    <button class="btn" id="copyBtn" style="display:none">📋 Link Copy Karo</button>
+    <button class="btn" id="copyBtn" style="display:none">📋 Copy Link</button>
   </div>
   <p class="footer">Made with ❤️ by <a href="https://www.instagram.com/coding_by_teju/" target="_blank" rel="noopener">Coding by Teju</a> · <a href="https://tejendraupreti.github.io/coding-by-teju/">Learn Coding Free</a></p>
 </div>
@@ -68,13 +68,13 @@ const wish=document.getElementById('wish');
 if(name){
   nameLine.textContent='Dear '+name+' 💖';
   wish.textContent=afterNewYear
-    ? 'Ye celebration sirf tumhare liye hai, '+name+'! Naya saal tumhare liye khushiyan, sehat aur badi kamyabi lekar aaye. Har din ek nayi jeet ho. Happy New Year 2027! 🎉'
-    : name+', naya saal aane wala hai aur ye celebration tumhare naam hai! 2027 tumhare liye khushiyon aur kamyabi se bhara ho. Countdown khatm hote hi aasmaan mein dhamaka hoga! 🎆';
+    ? 'This celebration is only for you, '+name+'! May the new year bring you happiness, good health and great success. May every day be a new victory. Happy New Year 2027! 🎉'
+    : name+', the new year is coming and this celebration is in your name! May 2027 be full of happiness and success for you. When the countdown ends, the sky will light up! 🎆';
 }else{
-  nameLine.textContent='Aapke liye ek khaas tohfa 💖';
+  nameLine.textContent='A special gift for you 💖';
   wish.textContent=afterNewYear
-    ? 'Naya saal, nayi ummeed, nayi khushiyan! 2027 aapke liye sehat, sukh aur badi kamyabi lekar aaye. Dil se Happy New Year! 🎉 Neeche apna naam daal kar apno ko bhi ye khushi bhejo.'
-    : 'Naya saal bas aane hi wala hai! Countdown khatm hote hi aasmaan mein rang-biranga dhamaka hoga. 2027 aapke liye khushiyon se bhara ho! 🎆';
+    ? 'New year, new hope, new happiness! May 2027 bring you good health, joy and great success. Happy New Year from the heart! 🎉 Add a name below and share this happiness with your loved ones.'
+    : 'The new year is almost here! When the countdown ends, the sky will burst with colours. May 2027 be full of happiness for you! 🎆';
 }
 // Countdown to 1 Jan 2027 (local time)
 const target=new Date(2027,0,1,0,0,0);
@@ -153,7 +153,7 @@ addEventListener('pointerdown',e=>{
 let lastLink='';
 document.getElementById('makeLink').addEventListener('click',()=>{
   const fn=document.getElementById('friendName').value.trim();
-  if(!fn){alert('Pehle naam likho 😊');return;}
+  if(!fn){alert('Please write a name first 😊');return;}
   lastLink=location.origin+location.pathname+'?name='+encodeURIComponent(fn);
   const el=document.getElementById('shareLink');
   el.textContent=lastLink;el.style.display='block';
@@ -161,8 +161,8 @@ document.getElementById('makeLink').addEventListener('click',()=>{
   celebrate(false);
 });
 document.getElementById('copyBtn').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(lastLink);document.getElementById('copyBtn').textContent='✅ Copy Ho Gaya!';}
-  catch(e){prompt('Link copy karo:',lastLink);}
+  try{await navigator.clipboard.writeText(lastLink);document.getElementById('copyBtn').textContent='✅ Copied!';}
+  catch(e){prompt('Copy your link:',lastLink);}
 });
 </script>
 </body>
