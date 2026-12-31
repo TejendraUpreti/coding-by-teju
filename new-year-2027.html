@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 🎆 | Coding by Teju</title>
+<meta name="description" content="A special New Year 2027 celebration made for you. Tap and celebrate!">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{background:radial-gradient(ellipse at bottom,#1b2735 0%,#090a0f 100%);color:#fff;min-height:100vh;overflow-x:hidden;text-align:center}
+#sky{position:fixed;inset:0;z-index:0}
+.wrap{position:relative;z-index:2;max-width:720px;margin:0 auto;padding:48px 20px 60px}
+.badge{display:inline-block;background:rgba(255,215,0,.15);border:1px solid rgba(255,215,0,.5);color:#ffd700;padding:6px 16px;border-radius:999px;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,9vw,72px);line-height:1.1;margin:22px 0 8px;background:linear-gradient(90deg,#ffd700,#ff6b9d,#4ecdc4,#ffd700);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.name{font-size:clamp(24px,6vw,40px);font-weight:700;color:#fff;text-shadow:0 0 24px rgba(255,215,0,.8);min-height:1.3em}
+.msg{font-size:clamp(16px,4.4vw,20px);line-height:1.7;color:#e8ecf4;margin:18px auto;max-width:560px}
+.count{display:flex;gap:10px;justify-content:center;margin:26px 0;flex-wrap:wrap}
+.count div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 16px;min-width:74px;backdrop-filter:blur(6px)}
+.count b{font-size:30px;display:block;color:#ffd700}
+.count span{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#aeb8cc}
+.btn{display:inline-block;border:none;cursor:pointer;background:linear-gradient(90deg,#ff6b9d,#ffd700);color:#1a1a2e;font-weight:800;font-size:18px;padding:15px 34px;border-radius:999px;margin:10px 6px;box-shadow:0 8px 30px rgba(255,107,157,.45);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:24px;margin:34px auto 0;max-width:560px;backdrop-filter:blur(8px)}
+.card h2{font-size:20px;margin-bottom:8px}
+.card p{color:#c6cede;font-size:15px;line-height:1.6}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font-size:16px;margin:14px 0 4px;text-align:center;outline:none}
+input:focus{border-color:#ffd700}
+#shareLink{word-break:break-all;color:#4ecdc4;font-size:14px;margin-top:12px;display:none}
+.footer{margin-top:40px;color:#8b96ad;font-size:14px}
+.footer a{color:#ffd700;text-decoration:none;font-weight:700}
+.balloon{position:fixed;bottom:-90px;font-size:44px;z-index:1;animation:rise linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-115vh) rotate(14deg)}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="wrap">
+  <span class="badge">✨ 1 January 2027 ✨</span>
+  <h1>Happy New Year<br>2027 🎆</h1>
+  <div class="name" id="nameLine"></div>
+  <p class="msg" id="wish"></p>
+  <div class="count" id="countdown">
+    <div><b id="d">0</b><span>Days</span></div>
+    <div><b id="h">0</b><span>Hours</span></div>
+    <div><b id="m">0</b><span>Minutes</span></div>
+    <div><b id="s">0</b><span>Seconds</span></div>
+  </div>
+  <button class="btn" id="boomBtn">🎇 Tap for Celebration!</button>
+  <div class="card">
+    <h2>💌 Kisi apne ke naam ke saath bhejo</h2>
+    <p>Neeche unka naam likho, ek special link ban jayega. Jab wo link kholenge, unke naam ke saath celebration hoga!</p>
+    <input id="friendName" type="text" placeholder="Apne dost ka naam likho..." maxlength="40">
+    <button class="btn" id="makeLink">🔗 Mera Link Banao</button>
+    <div id="shareLink"></div>
+    <button class="btn" id="copyBtn" style="display:none">📋 Link Copy Karo</button>
+  </div>
+  <p class="footer">Made with ❤️ by <a href="https://www.instagram.com/coding_by_teju/" target="_blank" rel="noopener">Coding by Teju</a> · <a href="https://tejendraupreti.github.io/coding-by-teju/">Learn Coding Free</a></p>
+</div>
+<script>
+const params=new URLSearchParams(location.search);
+const name=(params.get('name')||'').trim().slice(0,40);
+const now=new Date();
+const isJan2027=now.getFullYear()===2027&&now.getMonth()===0;
+const afterNewYear=now>=new Date(2027,0,1);
+const nameLine=document.getElementById('nameLine');
+const wish=document.getElementById('wish');
+if(name){
+  nameLine.textContent='Dear '+name+' 💖';
+  wish.textContent=afterNewYear
+    ? 'Ye celebration sirf tumhare liye hai, '+name+'! Naya saal tumhare liye khushiyan, sehat aur badi kamyabi lekar aaye. Har din ek nayi jeet ho. Happy New Year 2027! 🎉'
+    : name+', naya saal aane wala hai aur ye celebration tumhare naam hai! 2027 tumhare liye khushiyon aur kamyabi se bhara ho. Countdown khatm hote hi aasmaan mein dhamaka hoga! 🎆';
+}else{
+  nameLine.textContent='Aapke liye ek khaas tohfa 💖';
+  wish.textContent=afterNewYear
+    ? 'Naya saal, nayi ummeed, nayi khushiyan! 2027 aapke liye sehat, sukh aur badi kamyabi lekar aaye. Dil se Happy New Year! 🎉 Neeche apna naam daal kar apno ko bhi ye khushi bhejo.'
+    : 'Naya saal bas aane hi wala hai! Countdown khatm hote hi aasmaan mein rang-biranga dhamaka hoga. 2027 aapke liye khushiyon se bhara ho! 🎆';
+}
+// Countdown to 1 Jan 2027 (local time)
+const target=new Date(2027,0,1,0,0,0);
+const cd=document.getElementById('countdown');
+function tick(){
+  const diff=target-new Date();
+  if(diff<=0){cd.style.display='none';return;}
+  const dd=Math.floor(diff/864e5),hh=Math.floor(diff/36e5)%24,mm=Math.floor(diff/6e4)%60,ss=Math.floor(diff/1e3)%60;
+  d.textContent=dd;h.textContent=hh;m.textContent=mm;s.textContent=ss;
+}
+const d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s');
+tick();setInterval(tick,1000);
+// Fireworks
+const cv=document.getElementById('sky'),ctx=cv.getContext('2d');
+let W,H,rockets=[],parts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+const colors=['#ffd700','#ff6b9d','#4ecdc4','#a78bfa','#ff8c42','#7bed9f','#70a1ff','#ffffff'];
+function launch(x){
+  rockets.push({x:x??(W*0.15+Math.random()*W*0.7),y:H,vy:-(H*0.011+Math.random()*4),targetY:H*0.12+Math.random()*H*0.35,color:colors[Math.floor(Math.random()*colors.length)]});
+}
+function explode(x,y,color){
+  const n=90+Math.floor(Math.random()*60);
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,sp=Math.random()*6+1.5;
+    parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:0.008+Math.random()*0.012,color:Math.random()<0.75?color:colors[Math.floor(Math.random()*colors.length)],size:1.6+Math.random()*2.2});
+  }
+}
+function frame(){
+  ctx.fillStyle='rgba(9,10,15,0.18)';ctx.fillRect(0,0,W,H);
+  // stars
+  ctx.fillStyle='rgba(255,255,255,0.5)';
+  for(let i=0;i<3;i++){ctx.fillRect(Math.random()*W,Math.random()*H*0.7,1.4,1.4);}
+  rockets=rockets.filter(r=>{
+    r.y+=r.vy;
+    ctx.beginPath();ctx.arc(r.x,r.y,3,0,7);ctx.fillStyle=r.color;ctx.fill();
+    if(r.y<=r.targetY){explode(r.x,r.y,r.color);return false;}
+    return true;
+  });
+  parts=parts.filter(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.vx*=0.985;p.life-=p.decay;
+    if(p.life<=0)return false;
+    ctx.globalAlpha=Math.max(p.life,0);
+    ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,7);ctx.fillStyle=p.color;ctx.fill();
+    ctx.globalAlpha=1;
+    return true;
+  });
+  requestAnimationFrame(frame);
+}
+frame();
+function celebrate(big){
+  const n=big?14:6;
+  for(let i=0;i<n;i++)setTimeout(()=>launch(),i*160);
+  balloons(big?10:5);
+}
+function balloons(n){
+  const em=['🎈','🎉','✨','🎊','⭐'];
+  for(let i=0;i<n;i++){
+    const b=document.createElement('div');b.className='balloon';
+    b.textContent=em[Math.floor(Math.random()*em.length)];
+    b.style.left=(Math.random()*92)+'vw';
+    b.style.animationDuration=(4+Math.random()*3)+'s';
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),7500);
+  }
+}
+// Auto celebration on open — bigger in January 2027
+setTimeout(()=>celebrate(true),400);
+setInterval(()=>launch(),isJan2027?900:2600);
+document.getElementById('boomBtn').addEventListener('click',()=>celebrate(true));
+addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,input,a,.card'))return;
+  explode(e.clientX,e.clientY,colors[Math.floor(Math.random()*colors.length)]);
+});
+// Share link maker
+let lastLink='';
+document.getElementById('makeLink').addEventListener('click',()=>{
+  const fn=document.getElementById('friendName').value.trim();
+  if(!fn){alert('Pehle naam likho 😊');return;}
+  lastLink=location.origin+location.pathname+'?name='+encodeURIComponent(fn);
+  const el=document.getElementById('shareLink');
+  el.textContent=lastLink;el.style.display='block';
+  document.getElementById('copyBtn').style.display='inline-block';
+  celebrate(false);
+});
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(lastLink);document.getElementById('copyBtn').textContent='✅ Copy Ho Gaya!';}
+  catch(e){prompt('Link copy karo:',lastLink);}
+});
+</script>
+</body>
+</html>
